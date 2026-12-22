@@ -11,6 +11,7 @@ if not M.exists():sys.exit(f'找不到歌曲：{M}\n请用 --music 指定，并�
 if not (ROOT/'beat-story/.claude/skills/beat-story/engine/audio.py').exists():sys.exit('缺少 beat-story 引擎，混音和检查要用它')
 shutil.copytree(K/'engine',D);src=K/('example' if a.example else 'template')
 for f in('scenes.js','sound.py'):shutil.copy(src/f,D/f)
+if a.example:h=D/'index.html';h.write_text(h.read_text().replace('<script src="props.js"></script>','').replace('<script src="dolls.js"></script>',''))  # 范例自带同名道具
 S=json.loads((src/'story.js').read_text().split('=',1)[1].rstrip().rstrip(';'))
 S.update(title=a.title or(S['title'] if a.example else a.name),topic=a.name,pick=a.pick,music=os.path.relpath(M,D),bar=a.bar);S['anchor']['song']=a.drop
 if a.example:S['topic'],S['pick']='煤气灯效应',3

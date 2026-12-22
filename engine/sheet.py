@@ -1,11 +1,11 @@
-"""python sheet.py 输出目录 名字:小节,小节,… …：每组拼成一张检查图（6 列），最多 5 组并行。小节可写 cover、cards。
+"""python sheet.py 输出目录 名字:小节,小节,… …：每组拼成一张检查图（6 列），最多 5 组并行。小节可写 cover。
 另有两个整片检查：seams 每行一个转场，从前到后 6 帧；shots 每场中段一帧，看构图有没有重复。"""
 import sys,json,re,subprocess as sp,tempfile,shutil
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 EP=Path(__file__).resolve().parent;S=json.loads((EP/'story.js').read_text().split('=',1)[1].rstrip().rstrip(';'))
 def one(a):
-    n,bs=a.split(':');fs=[b if b in('cover','cards') else str(round(float(b)*S['bar']*60)) for b in bs.split(',')];d=Path(tempfile.mkdtemp());w=1080 if len(fs)==1 else 330
+    n,bs=a.split(':');fs=[b if b=='cover' else str(round(float(b)*S['bar']*60)) for b in bs.split(',')];d=Path(tempfile.mkdtemp());w=1080 if len(fs)==1 else 330
     r=sp.run(['node',str(EP/'render.mjs'),'stills',str(d),str(w),*fs],capture_output=True,text=True)
     if r.returncode:return n+' 出错: '+r.stderr[:600]
     for i,f in enumerate(fs):shutil.copy(d/(f.rjust(5,'0')+'.jpg'),d/f's{i:03d}.jpg')

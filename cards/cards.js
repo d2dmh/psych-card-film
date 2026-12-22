@@ -132,7 +132,42 @@ const TOPICS=[
  for(const s of[-1,1]){eng(c,poly([s*10,-150],[s*36,-166],[s*37,-146],[s*20,-138]),'#d83848',2,0,0);el(c,s*26,-151,3,8,'#1c0610');ge(c,s*8,-124,2.6,2,1,'#07281d')}
  c.beginPath();c.moveTo(0,-108);c.lineTo(0,-84);c.moveTo(0,-84);c.lineTo(-8,-70);c.moveTo(0,-84);c.lineTo(8,-70);c.lineWidth=4;c.lineCap='round';c.strokeStyle='#e04858';c.stroke();
  // 赏金
- for(const[x,y,r]of[[-150,150,15],[-122,160,17],[150,150,15],[122,160,17],[-92,166,14],[92,166,14]]){ge(c,x,y,r,r*.82,2.4,'#e0b050');ge(c,x,y,r*.6,r*.48,1.3,null)}star(c,0,-236,13,.28)}]];
+ for(const[x,y,r]of[[-150,150,15],[-122,160,17],[150,150,15],[122,160,17],[-92,166,14],[92,166,14]]){ge(c,x,y,r,r*.82,2.4,'#e0b050');ge(c,x,y,r*.6,r*.48,1.3,null)}star(c,0,-236,13,.28)}],
+['第一夜效应','FIRST  NIGHT  EFFECT','XVII','#16265c',c=>{
+ // 一轮月亮：左半边醒着，提着灯；右半边睡着，戴着睡帽
+ for(let i=0;i<60;i++){const a=i/60*6.2832;gl_(c,[[Math.cos(a)*138,-20+Math.sin(a)*138],[Math.cos(a)*(i%2?150:164),-20+Math.sin(a)*(i%2?150:164)]],i%2?1:2)}
+ ge(c,0,-20,126,126,3,'#0a1230');
+ c.save();c.beginPath();c.ellipse(0,-20,119,119,0,0,7);c.clip();c.fillStyle=lin(c,-120,-130,0,100,'#ffe9a8','#e8a848','#a8622a');c.fillRect(-120,-140,120,240);c.fillStyle=lin(c,0,-130,120,100,'#7a9ae0','#3a4e9c','#161e52');c.fillRect(0,-140,120,240);for(let i=0;i<26;i++){ln(c,[[-120,-150+i*11],[0,-190+i*11]],.8,'rgba(120,60,20,.28)');ln(c,[[0,-190+i*11],[120,-150+i*11]],.8,'rgba(236,214,150,.28)')}c.restore();gl_(c,[[0,-138],[0,99]],3);
+ ge(c,-52,-34,28,28,3,'#fff6dc');el(c,-49,-34,15,15,'#1a1022');el(c,-55,-41,5,5,'#fff');gl_(c,[[-86,-72],[-60,-84],[-28,-76]],4);
+ c.beginPath();c.ellipse(52,-42,27,20,0,.25,2.9);c.lineWidth=5;c.lineCap='round';c.strokeStyle=gold(c);c.stroke();for(let i=0;i<4;i++){const a=.55+i*.68;gl_(c,[[52+Math.cos(a)*28,-42+Math.sin(a)*21],[52+Math.cos(a)*39,-42+Math.sin(a)*31]],2.6)}
+ c.beginPath();c.moveTo(-34,34);c.quadraticCurveTo(-14,46,0,42);c.quadraticCurveTo(20,34,30,42);c.lineWidth=4.5;c.strokeStyle='#5a2418';c.stroke();
+ // 睡帽
+ eng(c,c=>{c.moveTo(6,-138);c.bezierCurveTo(60,-216,140,-196,158,-110);c.bezierCurveTo(140,-140,122,-128,112,-84);c.bezierCurveTo(92,-118,54,-136,6,-138);c.closePath()},lin(c,20,-190,150,-90,'#f08aa0','#b83a62','#5a1436'),3,.5,6,.3);ge(c,158,-104,13,13,2.4,'#fff0d0');
+ // 提灯
+ gl_(c,[[-112,52],[-112,84]],3);eng(c,poly([-128,88],[-96,88],[-90,140],[-134,140]),'#ffd878',2.6,.5,0,.1);ge(c,-112,84,14,6,2,'#8a5a2a');ge(c,-112,142,24,6,2,'#8a5a2a');star(c,-112,115,17,.28);
+ for(const[x,y,r]of[[60,130,13],[96,150,9],[28,156,8]])star(c,x,y,r,.28)}],
+['罗密欧与朱丽叶效应','ROMEO  AND  JULIET  EFFECT','XVIII','#4a1020',c=>{
+ // 两枝带刺的玫瑰绕着一团火苗，外面一圈光芒
+ for(let i=0;i<56;i++){const a=i/56*6.2832,r=i%2?186:172;gl_(c,[[Math.cos(a)*158,-40+Math.sin(a)*158],[Math.cos(a)*r,-40+Math.sin(a)*r]],i%2?2:1)}
+ ge(c,0,-40,152,152,3,'#2a0814');glow(c,0,-20,130,'#ff9a40',.5);
+ for(const s of[-1,1]){const st=[];for(let i=0;i<=30;i++){const u=i/30;st.push([s*(Math.sin(u*3.14)*104-8*Math.sin(u*6.28)),128-u*214])}c.lineCap='round';c.lineWidth=10;c.strokeStyle='#0c2a1c';c.beginPath();st.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();gl_(c,st,3.4);
+  for(const k of[5,10,15,20,25]){const[x,y]=st[k];eng(c,poly([x,y+6],[x+s*15,y-7],[x,y-6]),'#e6c57c',1.4,0,0)}
+  for(const[k,q]of[[8,1],[14,-1],[20,1]]){const[x,y]=st[k];c.save();c.translate(x,y);c.rotate(s*q*(q>0?.9:2.5));eng(c,c=>{c.moveTo(0,0);c.bezierCurveTo(18,-14,18,-38,0,-54);c.bezierCurveTo(-18,-38,-18,-14,0,0);c.closePath()},'#1f6a48',2,.4,5,.4);gl_(c,[[0,-4],[0,-46]],1.4);c.restore()}
+  const[x,y]=[s*46,-112];c.save();c.translate(x,y);c.rotate(s*.35);for(let i=0;i<7;i++){const a=i*.8976;c.save();c.rotate(a);eng(c,c=>{c.ellipse(0,-22,17,19,0,0,7)},i%2?'#d23a50':'#a81f3a',2,.5,5,.3);c.restore()}for(const r of[17,11,5])ge(c,0,0,r,r,2,r>12?'#c42e46':'#e8586a');c.restore()}
+ const fl=k=>c=>{c.moveTo(0,84);c.bezierCurveTo(-64*k,80,-62*k,14,-26*k,-22);c.bezierCurveTo(-24*k,2,-10*k,6,-6*k,-8);c.bezierCurveTo(-10*k,-34,2,-54,10*k,-70*k);c.bezierCurveTo(12*k,-34,60*k,-4,56*k,38);c.bezierCurveTo(54*k,68,34*k,84,0,84);c.closePath()};
+ eng(c,fl(1),lin(c,0,-60,0,84,'#ffd070','#ff8a3a','#c8361e'),3,.3,6,.25);c.save();c.translate(0,34);c.scale(.6,.6);eng(c,fl(1),'#ffe9a0',0,0,0);c.restore();
+ for(const s of[-1,1]){ge(c,s*15,44,5.5,7.5,0,'#3a1018');el(c,s*15-2,41,2,2,'#fff')}c.beginPath();c.arc(0,54,8,.3,2.84);c.lineWidth=3;c.lineCap='round';c.strokeStyle='#3a1018';c.stroke();
+ for(const s of[-1,1]){star(c,s*166,-166,12);star(c,s*150,120,9);star(c,s*178,-40,6)}}],
+['怀旧性记忆上涨','REMINISCENCE  BUMP','XIX','#0f3340',c=>{
+ // 一盘磁带，磁带抽出来，画成一座小山
+ for(let i=-9;i<=9;i++)gl_(c,[[i*18,-176],[i*18,-168+(i%3?0:-8)]],i%3?1:2);
+ const m=k=>{const q=[];for(let i=0;i<=60;i++){const u=i/60,x=-176+352*u;q.push([x,-52-118*k*Math.exp(-(((u-.4)/.15)**2))-10*u])}return q};
+ for(let j=9;j>0;j--){c.beginPath();const q=m(j/9);c.moveTo(-176,20);q.forEach(([x,y])=>c.lineTo(x,y+(9-j)*7));c.lineTo(176,20);c.closePath();c.fillStyle=shade('#e89a4a',-.08*(9-j)-.05);c.globalAlpha=.3;c.fill();c.globalAlpha=1}
+ gl_(c,m(1),5);star(c,-35,-196,20);for(const[x,y]of[[-110,-150],[70,-160],[130,-120],[-150,-104]])star(c,x,y,7,.3);
+ c.save();c.translate(0,52);eng(c,c=>{c.roundRect(-148,-72,296,166,14)},lin(c,-140,-70,140,90,'#f0705c','#c23a48','#6a1834'),4,.8,7,.25);eng(c,c=>{c.roundRect(-122,-56,244,98,8)},'#fff0d0',2.4,.5,0);c.fillStyle='#c23a48';c.fillRect(-120,-34,240,7);c.fillStyle='#e8a23a';c.fillRect(-120,-24,240,7);
+ eng(c,c=>{c.roundRect(-84,-12,168,46,22)},'#1a1024',2.4,.5,0);for(const s of[-1,1]){ge(c,s*54,11,s<0?21:15,s<0?21:15,1.4,'#5a3420');ge(c,s*54,11,10,10,2,'#fff0d0');for(let i=0;i<6;i++){const a=i*1.047;gl_(c,[[s*54+Math.cos(a)*5,11+Math.sin(a)*5],[s*54+Math.cos(a)*10,11+Math.sin(a)*10]],2)}}
+ eng(c,poly([-86,94],[86,94],[72,58],[-72,58]),'#8a2438',2.4,.8,6,.3);for(const x of[-46,46])ge(c,x,80,6,6,1.6,'#1a1024');c.restore();
+ for(const s of[-1,1])star(c,s*170,120,10)}]];
 function cardFace(k){const[n,en,no,col,d]=TOPICS[k],m=mk(CW*3,CH*3),c=m.getContext('2d');c.scale(3,3);c.translate(220,360);
  rr(c,-220,-360,440,720,26,gold(c));rr(c,-216,-356,432,712,23,'#0a0a16');rr(c,-213,-353,426,706,21,lin(c,-200,-353,200,353,shade(col,.13),col,shade(col,-.45)));
  c.save();c.beginPath();c.roundRect(-213,-353,426,706,21);c.clip();for(let i=0;i<9000;i++)el(c,(R(i,71)-.5)*430,(R(i,72)-.5)*710,.6,.6,i%2?'rgba(255,240,210,.05)':'rgba(0,0,0,.12)');// 漆面细纹
@@ -142,12 +177,12 @@ function cardFace(k){const[n,en,no,col,d]=TOPICS[k],m=mk(CW*3,CH*3),c=m.getConte
  fr(200,340,30);c.lineWidth=3;c.stroke();fr(193,333,30);c.lineWidth=1.1;c.stroke();
  for(const x of[-1,1])for(const y of[-1,1]){c.save();c.translate(x*200,y*340);c.scale(-x,-y);for(let i=0;i<5;i++){const a=.16+i*.313;c.beginPath();c.moveTo(4,4);c.quadraticCurveTo(Math.cos(a-.15)*14,Math.sin(a-.15)*14,Math.cos(a)*23,Math.sin(a)*23);c.quadraticCurveTo(Math.cos(a+.15)*14,Math.sin(a+.15)*14,4,4);c.fillStyle=gold(c,-20,-20,30,30);c.fill()}c.restore()}
  // 编号
- ge(c,0,-306,23,23,2.5,shade(col,-.4));ge(c,0,-306,18.5,18.5,1,null);c.fillStyle=gold(c);c.textAlign='center';c.font='700 18px "Bodoni 72","Didot",serif';c.fillText(no,0,-300);for(const s of[-1,1]){gl_(c,[[s*36,-306],[s*140,-306]],1.4);star(c,s*88,-306,8,.3);el(c,s*144,-306,3,3,gold(c))}
+ ge(c,0,-306,23,23,2.5,shade(col,-.4));ge(c,0,-306,18.5,18.5,1,null);c.fillStyle=gold(c);c.textAlign='center';c.font=`700 ${no.length>4?14:18}px "Bodoni 72","Didot",serif`;c.fillText(no,0,-300);for(const s of[-1,1]){gl_(c,[[s*36,-306],[s*140,-306]],1.4);star(c,s*88,-306,8,.3);el(c,s*144,-306,3,3,gold(c))}
  // 拱窗
  const arch=(w,t,b)=>{c.beginPath();c.moveTo(-w,b);c.lineTo(-w,t+w*.62);c.bezierCurveTo(-w,t+w*.2,-w*.5,t+6,0,t);c.bezierCurveTo(w*.5,t+6,w,t+w*.2,w,t+w*.62);c.lineTo(w,b);c.closePath()};
  c.save();c.translate(0,-22);arch(180,-250,196);c.fillStyle=lin(c,0,-250,0,196,shade(col,-.5),shade(col,.1),shade(col,-.2));c.fill();c.save();c.clip();const g=c.createRadialGradient(0,-40,20,0,-40,260);g.addColorStop(0,rgba('#ffe3a6',.2));g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-200,-260,400,470);for(let i=0;i<72;i++){const a=i/72*6.283;ln(c,[[Math.cos(a)*30,-40+Math.sin(a)*30],[Math.cos(a)*420,-40+Math.sin(a)*420]],.6,'rgba(236,204,132,.2)')}for(let i=0;i<34;i++)el(c,(R(i,81+k)-.5)*350,-240+R(i,91+k)*230,.8+R(i,5)*1.3,.8+R(i,5)*1.3,'rgba(255,236,190,.75)');c.translate(0,16);d(c);c.restore();arch(180,-250,196);c.lineWidth=3.5;c.strokeStyle=gold(c);c.stroke();arch(173,-243,189);c.lineWidth=1.1;c.stroke();c.restore();
  // 题名
- gl_(c,[[-172,194],[172,194]],1.2);star(c,0,194,11,.28);c.fillStyle=gold(c,-160,210,160,280);c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=6;c.font=`900 ${n.length>5?49:n.length>4?57:62}px "Songti SC"`;c.letterSpacing='5px';c.fillText(n,2.5,261);c.shadowBlur=0;c.letterSpacing='3.5px';c.font='600 15.5px "Bodoni 72","Didot",serif';c.fillText(en,1.7,292);c.letterSpacing='0px';for(const s of[-1,1])el(c,s*160,287,2.6,2.6,gold(c));
+ gl_(c,[[-172,194],[172,194]],1.2);star(c,0,194,11,.28);c.fillStyle=gold(c,-160,210,160,280);c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=6;c.font=`900 ${n.length>8?37:n.length>6?44:n.length>5?49:n.length>4?57:62}px "Songti SC"`;c.letterSpacing='5px';c.fillText(n,2.5,261);c.shadowBlur=0;c.letterSpacing='3.5px';c.font='600 15.5px "Bodoni 72","Didot",serif';c.fillText(en,1.7,292);c.letterSpacing='0px';for(const s of[-1,1])el(c,s*160,287,2.6,2.6,gold(c));
  return m}
 const cardS=TOPICS.map((_,i)=>cardFace(i));
 const cardB=(()=>{const m=mk(880,1440),c=m.getContext('2d');c.scale(2,2);c.translate(220,360);rr(c,-220,-360,440,720,26,gold(c));rr(c,-214,-354,428,708,22,lin(c,0,-354,0,354,'#1a1838','#0c0b1e'));c.save();c.beginPath();c.roundRect(-198,-338,396,676,16);c.lineWidth=2.5;c.strokeStyle=gold(c);c.stroke();c.clip();for(let j=-8;j<9;j++)for(let i=-5;i<6;i++){const x=i*44+(j&1)*22,y=j*44;for(const r of[30,20,10]){c.beginPath();c.arc(x,y,r,0,7);c.lineWidth=.9;c.strokeStyle='rgba(226,186,104,.5)';c.stroke()}}c.restore();el(c,0,0,112,112,'#100f26');for(let i=0;i<40;i++){const a=i/40*6.283;gl_(c,[[Math.cos(a)*66,Math.sin(a)*66],[Math.cos(a)*(i%2?88:106),Math.sin(a)*(i%2?88:106)]],1.8)}ge(c,0,0,112,112,3,null);gEye(c,0,0,54);return m})();

@@ -1,4 +1,5 @@
 // 每场一个函数 FN.s_xx=(b 本场小节, T 全片秒数)。先定机位 shot(x,y,缩放)，再按远近 layer(深度,画法)。范例见 skill 的 example/scenes.js
+// 灯：pend、globe 会自己照亮场景，别的光源用 light(x,y,颜色,强度)；每场第一句可写 look({dof:5,shadow:.3}) 调效果，见 ref/drawing.md 的“灯光合成”
 // 转场写在 TR：[交界小节, 提前, 延后, 画法(进度, 前一场, 后一场)]，做法见 ref/drawing.md
 TR.push([8,.02,.08,dissolve],[11,.04,.06,dissolve]);
 FN.s_hook=(b,T)=>{shot(540,key(b,[0,1000],[2,940]),key(b,[0,1.1],[2,1]));
