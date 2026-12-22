@@ -18,8 +18,8 @@ description: 制作「主题牌」系列的心理学竖屏动画短片（小红�
 
        .venv/bin/python .claude/skills/psych-card-film/scripts/new_episode.py <主题> --title 片名 --pick 牌号
 
-   牌号从 0 数：聚光灯 0、鸟笼 1、旁观者 2、煤气灯 3、沉没成本 4、峰终 5、蔡格尼克 6、登门槛 7、亲密沟通偏差 8、事后诸葛亮 9、曼德拉效应 10、可爱侵犯 11、嗅觉自检 12、变色龙效应 13。没有的主题先在 skill 的 `cards/cards.js` 的 `TOPICS` 末尾加一张，再运行 `scripts/export_cards.py` 重新导出牌面，然后才建工程。
-4. **填三个文件**：`story.js`（镜头、字幕、卡点）、`scenes.js`（画面和封面）、`sound.py`（音效）。画法和坑见 [ref/drawing.md](ref/drawing.md)，人物在 `cast.js`，灯和纸等在 `paint.js`，烫金材质在 `foil.js`，舞台工具在 `stage.js`，完整范例在 [example/](example/)。
+   牌号从 0 数：聚光灯 0、鸟笼 1、旁观者 2、煤气灯 3、沉没成本 4、峰终 5、蔡格尼克 6、登门槛 7、亲密沟通偏差 8、事后诸葛亮 9、曼德拉效应 10、可爱侵犯 11、嗅觉自检 12、变色龙效应 13、纯粹接触效应 14、眼镜蛇效应 15。没有的主题先在 skill 的 `cards/cards.js` 的 `TOPICS` 末尾加一张，再运行 `scripts/export_cards.py` 重新导出牌面，然后才建工程。
+4. **填三个文件**：`story.js`（镜头、字幕、卡点）、`scenes.js`（画面和封面）、`sound.py`（音效）。画法和坑见 [ref/drawing.md](ref/drawing.md)，人物在 `cast.js`，灯和纸等在 `paint.js`，烫金材质在 `foil.js`，老鼠、眼镜蛇、野猪、官员、孩子等现成角色在 `actors.js`（用时自己加载），舞台工具在 `stage.js`，完整范例在 [example/](example/)。
 5. **看图修改**。一次出多组，并行：
 
        ../../../.venv/bin/python sheet.py 输出目录 a:0.1,0.8,1.8 b:2.1,2.7 c:cover

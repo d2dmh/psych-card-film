@@ -106,7 +106,33 @@ const TOPICS=[
  for(const[x,y]of[[-50,30],[56,14]]){eng(c,c=>{c.moveTo(x-14,y-10);c.quadraticCurveTo(x-24,y+30,x-18,y+58);c.lineTo(x+16,y+58);c.quadraticCurveTo(x+6,y+30,x+16,y-12);c.closePath()},x<0?'#d868a0':'#7a90e0',2.4,0,0);ge(c,x-10,y+56,11,9,2,'#f3dc9c');ge(c,x+10,y+56,11,9,2,'#f3dc9c')}
  // 大眼睛
  ge(c,106,-96,30,30,3,'#f3dc9c');ge(c,108,-96,20,20,2,'#d8a040');el(c,113,-97,10,10,'#180c18');el(c,109,-101,3.4,3.4,'#fff');
- for(const s of[-1,1])star(c,s*150,140,10);star(c,0,150,13,.28)}]];
+ for(const s of[-1,1])star(c,s*150,140,10);star(c,0,150,13,.28)}],
+['纯粹接触效应','MERE  EXPOSURE  EFFECT','XV','#4a1a34',c=>{
+ // 一面手持镜，镜子里又是一面镜子，一层层往里；越往里越亮
+ const M=(k)=>{c.save();c.scale(k,k);eng(c,poly([-13,96],[13,96],[18,196],[0,210],[-18,196]),'#8a5a2a',2.6,.6,6,.3);ge(c,0,206,13,13,2.2,'#f3dc9c');ge(c,0,-18,122,122,3,'#c98f3c');for(let i=0;i<44;i++){const a=i/44*6.2832;ge(c,Math.cos(a)*113,-18+Math.sin(a)*113,4.6,4.6,1,'#fff0c2')}ge(c,0,-18,102,102,3,'#1c3a5c');c.restore()};
+ for(let i=0;i<30;i++){const a=i/30*6.2832;gl_(c,[[Math.cos(a)*136,-18+Math.sin(a)*136],[Math.cos(a)*(i%2?152:164),-18+Math.sin(a)*(i%2?152:164)]],1.6)}
+ M(1);c.save();c.beginPath();c.ellipse(0,-18,100,100,0,0,7);c.clip();c.fillStyle=lin(c,-90,-110,90,80,'#7ab0d8','#2f5a94','#14244a');c.fillRect(-110,-130,220,220);
+ c.save();c.translate(0,-14);M(.62);c.beginPath();c.ellipse(0,-11,62,62,0,0,7);c.clip();c.fillStyle=lin(c,-60,-70,60,50,'#c8a8f0','#7a4ab0','#2c1656');c.fillRect(-70,-80,140,140);c.translate(0,-6);M(.36);el(c,0,-6.5,36,36,'#ffe6a6');for(let i=0;i<14;i++){const a=i/14*6.2832;gl_(c,[[Math.cos(a)*14,-6.5+Math.sin(a)*14],[Math.cos(a)*33,-6.5+Math.sin(a)*33]],1.2)}star(c,0,-6.5,22,.3);c.restore();
+ c.beginPath();c.moveTo(-96,10);c.lineTo(10,-124);c.lineTo(34,-124);c.lineTo(-82,40);c.closePath();c.fillStyle='rgba(255,255,255,.2)';c.fill();c.restore();
+ for(const s of[-1,1]){star(c,s*146,120,11,.28);star(c,s*118,164,7,.28)}}],
+['眼镜蛇效应','COBRA  EFFECT','XVI','#0a3f2c',c=>{
+ // 竖起来的眼镜蛇，颈部张开，下面压着一堆赏金
+ for(let i=0;i<48;i++){const a=i/48*6.283,r=i%2?198:182;gl_(c,[[Math.cos(a)*170,-60+Math.sin(a)*170],[Math.cos(a)*r,-60+Math.sin(a)*r]],i%2?2.2:1)}
+ ge(c,0,-60,164,164,2,'#07281d');for(let i=0;i<16;i++){const a=i/16*6.283;star(c,Math.cos(a)*148,-60+Math.sin(a)*148,6,.3)}
+ // 盘起来的身体
+ for(const[y,w,h]of[[128,136,27],[98,112,25],[70,86,22]]){eng(c,c=>{c.ellipse(0,y,w,h,0,0,7)},lin(c,-w,y-h,w,y+h,'#3fae78','#157050','#08382a'),3.2,.5,6,.3);for(let i=-7;i<=7;i++){const x=i*w/8;ge(c,x,y+h*.42*Math.sqrt(1-(x/w)**2),4.6,6.5,1.2,'#d9a94c')}}
+ // 颈部
+ const hd=c=>{c.moveTo(-32,66);c.bezierCurveTo(-34,20,-40,0,-70,-34);c.bezierCurveTo(-128,-96,-92,-176,-40,-196);c.bezierCurveTo(-18,-206,18,-206,40,-196);c.bezierCurveTo(92,-176,128,-96,70,-34);c.bezierCurveTo(40,0,34,20,32,66);c.closePath()};
+ eng(c,hd,lin(c,-100,-190,100,40,'#4cc088','#178058','#0a4634'),3.6,.8,7,.28);
+ c.save();c.beginPath();hd(c);c.clip();for(let r=0;r<13;r++)for(let i=-6;i<=6;i++){if(Math.abs(i)<2&&r>2)continue;const x=i*19+(r&1)*9.5,y=-190+r*20;c.beginPath();c.moveTo(x,y-9);c.lineTo(x+8,y);c.lineTo(x,y+9);c.lineTo(x-8,y);c.closePath();c.lineWidth=1.1;c.strokeStyle='rgba(240,214,140,.7)';c.stroke()}c.restore();
+ // 肚子的横纹
+ eng(c,c=>{c.moveTo(-26,66);c.bezierCurveTo(-28,10,-30,-40,-24,-108);c.lineTo(24,-108);c.bezierCurveTo(30,-40,28,10,26,66);c.closePath()},'#ecd49a',2,0,0);for(let i=0;i<14;i++)gl_(c,[[-26,-96+i*12],[0,-91+i*12],[26,-96+i*12]],1.6);
+ // 头
+ eng(c,c=>{c.moveTo(0,-104);c.bezierCurveTo(-34,-106,-46,-140,-44,-168);c.bezierCurveTo(-40,-204,40,-204,44,-168);c.bezierCurveTo(46,-140,34,-106,0,-104);c.closePath()},lin(c,-40,-200,40,-104,'#6ad8a0','#1f8a60','#0d5038'),3.2,.8,6,.25);
+ for(const s of[-1,1]){eng(c,poly([s*10,-150],[s*36,-166],[s*37,-146],[s*20,-138]),'#d83848',2,0,0);el(c,s*26,-151,3,8,'#1c0610');ge(c,s*8,-124,2.6,2,1,'#07281d')}
+ c.beginPath();c.moveTo(0,-108);c.lineTo(0,-84);c.moveTo(0,-84);c.lineTo(-8,-70);c.moveTo(0,-84);c.lineTo(8,-70);c.lineWidth=4;c.lineCap='round';c.strokeStyle='#e04858';c.stroke();
+ // 赏金
+ for(const[x,y,r]of[[-150,150,15],[-122,160,17],[150,150,15],[122,160,17],[-92,166,14],[92,166,14]]){ge(c,x,y,r,r*.82,2.4,'#e0b050');ge(c,x,y,r*.6,r*.48,1.3,null)}star(c,0,-236,13,.28)}]];
 function cardFace(k){const[n,en,no,col,d]=TOPICS[k],m=mk(CW*3,CH*3),c=m.getContext('2d');c.scale(3,3);c.translate(220,360);
  rr(c,-220,-360,440,720,26,gold(c));rr(c,-216,-356,432,712,23,'#0a0a16');rr(c,-213,-353,426,706,21,lin(c,-200,-353,200,353,shade(col,.13),col,shade(col,-.45)));
  c.save();c.beginPath();c.roundRect(-213,-353,426,706,21);c.clip();for(let i=0;i<9000;i++)el(c,(R(i,71)-.5)*430,(R(i,72)-.5)*710,.6,.6,i%2?'rgba(255,240,210,.05)':'rgba(0,0,0,.12)');// 漆面细纹
