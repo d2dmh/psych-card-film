@@ -7,4 +7,5 @@ FN.s_hook=(b,T)=>{shot(540,key(b,[0,1000],[2,940]),key(b,[0,1.1],[2,1]));
  layer(1.2,()=>at(330,1030+Math.sin(T*1.9)*4,1.6,0,()=>her({ly:key(b,[.4,2],[.8,-3]),wo:key(b,[.8,.1],[1.1,1]),sm:key(b,[.7,.6],[.9,0]),tilt:key(b,[.5,.06],[.9,-.18]),bl:blink(b,.5,1.4),sw:Math.sin(T*2)*.1})));
  shade_(1280);motes(T,'#ffcf86',26,3)};
 FN.s_todo=FN.s_hook;
+for(const k in FN){const f=FN[k];if(k!='s_ident')FN[k]=(b,T)=>{FT=T;f(b,T)}} // 让 foil.js 的金光跟着时间走，放在所有场景后面
 function cover(){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.save();FN.s_hook(1.6,3);g.restore();g.fillStyle=lin(0,1250,0,H,'rgba(8,6,18,0)','rgba(8,6,18,.95)','rgba(8,6,18,1)');g.fillRect(0,1250,W,700);txt('片名',540,1540,214,'#fff4e0');txt('一句副标题',540,1650,64,'#ffc04e')}

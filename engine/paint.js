@@ -3,7 +3,7 @@ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;l
 const rnd=(i,k=1)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
 const lin=(x,y,X,Y,...c)=>{const q=g.createLinearGradient(x,y,X,Y);c.forEach((k,i)=>q.addColorStop(i/(c.length-1),k));return q};
 const rad=(x,y,r,...c)=>{const q=g.createRadialGradient(x,y,0,x,y,r);c.forEach(([p,k])=>q.addColorStop(p,k));return q};
-const al=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+const al=(h,a)=>{if(typeof h!='string')return h;const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 const fill=(s,c)=>{g.fillStyle=c;g.fill(new Path2D(s))},line=(s,c,w,a=1)=>{g.save();g.globalAlpha*=a;g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.stroke(new Path2D(s));g.restore()};
 const at=(x,y,s,r,fn,f=1)=>{g.save();g.translate(x,y);g.rotate(r);g.scale(s*f,s);fn();g.restore()};
 const glow=(x,y,r,c,a)=>{g.save();g.globalCompositeOperation='screen';g.fillStyle=rad(x,y,r,[0,al(c,a)],[.35,al(c,a*.42)],[1,al(c,0)]);g.fillRect(x-r,y-r,2*r,2*r);g.restore()};
