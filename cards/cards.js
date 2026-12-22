@@ -55,7 +55,12 @@ const TOPICS=[
  eng(c,poly([-82,-164],[54,-164],[54,44],[-82,44]),'#7c3a2c',2.5,0,0);c.save();c.beginPath();c.rect(-82,-164,136,208);c.clip();glow(c,-14,-70,110,'#ffcf80',.5);
  c.beginPath();c.moveTo(-60,60);c.bezierCurveTo(-58,6,-34,2,-26,-8);c.lineTo(-26,-24);c.bezierCurveTo(-58,-40,-56,-116,-8,-116);c.bezierCurveTo(20,-116,28,-96,26,-78);c.lineTo(36,-58);c.lineTo(27,-54);c.lineTo(27,-36);c.bezierCurveTo(24,-24,12,-26,4,-24);c.lineTo(4,-8);c.bezierCurveTo(14,2,34,6,38,60);c.closePath();c.fillStyle='#e6c57c';c.fill();c.lineWidth=2;c.strokeStyle='#4a2018';c.stroke();
  c.beginPath();c.moveTo(-26,4);c.bezierCurveTo(-64,-10,-62,-122,-8,-122);c.bezierCurveTo(22,-122,30,-104,26,-90);c.bezierCurveTo(4,-88,-6,-70,-8,-40);c.bezierCurveTo(-10,-14,-12,0,-26,4);c.fillStyle='#3a1420';c.fill();c.restore();
- for(const[x,y]of[[-104,-186],[76,-186],[76,66],[-104,66]])ge(c,x,y,9,9,2.2,'#c8452f');sil(c,-134,160,120,'#24121c');star(c,150,-190,11);star(c,-160,-120,8)}]];
+ for(const[x,y]of[[-104,-186],[76,-186],[76,66],[-104,66]])ge(c,x,y,9,9,2.2,'#c8452f');sil(c,-134,160,120,'#24121c');star(c,150,-190,11);star(c,-160,-120,8)}],
+['事后诸葛亮','HINDSIGHT  BIAS','X','#0e2f38',c=>{
+ for(let i=0;i<48;i++){const a=i/48*6.283,r=i%4?172:190;gl_(c,[[Math.cos(a)*158,-30+Math.sin(a)*158],[Math.cos(a)*r,-30+Math.sin(a)*r]],i%4?1:2)}ge(c,0,-30,158,158,1.4,null);
+ for(const i of[-4,4,-3,3,-2,2,-1,1,0]){c.save();c.translate(0,86);c.rotate(i*.235);const L=232-Math.abs(i)*9;eng(c,c=>{c.moveTo(0,-34);c.bezierCurveTo(-34,-90,-36,-L+50,-7,-L);c.quadraticCurveTo(0,-L-12,7,-L);c.bezierCurveTo(36,-L+50,34,-90,0,-34);c.closePath()},i%2?'#efe2c4':'#d9c79c',2,1.1,7,.22);gl_(c,[[0,-34],[0,-L+16]],2);el(c,0,-L+40,9,15,'#0e2f38');ge(c,0,-L+40,5,9,1.4,'#c8452f');c.restore()}
+ eng(c,c=>{c.moveTo(-44,62);c.quadraticCurveTo(0,18,44,62);c.quadraticCurveTo(26,102,0,108);c.quadraticCurveTo(-26,102,-44,62);c.closePath()},'#7a2a20',3,0,6);star(c,0,68,17,.3);eng(c,poly([-8,104],[8,104],[6,158],[-6,158]),'#6d4a1d',2.5,0,0);ge(c,0,162,9,7,2.2,'#c8452f');
+ for(const s of[-1,1]){star(c,s*150,116,11);c.beginPath();c.moveTo(s*4,168);c.bezierCurveTo(s*30,176,s*60,150,s*96,160);c.lineWidth=2;c.strokeStyle=gold(c);c.stroke()}}]];
 function cardFace(k){const[n,en,no,col,d]=TOPICS[k],m=mk(CW*3,CH*3),c=m.getContext('2d');c.scale(3,3);c.translate(220,360);
  rr(c,-220,-360,440,720,26,gold(c));rr(c,-216,-356,432,712,23,'#0a0a16');rr(c,-213,-353,426,706,21,lin(c,-200,-353,200,353,shade(col,.13),col,shade(col,-.45)));
  c.save();c.beginPath();c.roundRect(-213,-353,426,706,21);c.clip();for(let i=0;i<9000;i++)el(c,(R(i,71)-.5)*430,(R(i,72)-.5)*710,.6,.6,i%2?'rgba(255,240,210,.05)':'rgba(0,0,0,.12)');// 漆面细纹
